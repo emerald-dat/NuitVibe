@@ -1,0 +1,10 @@
+const root = document.getElementById('bar');
+const report = () => window.bar.size(root.childElementCount ? root.getBoundingClientRect().width : 0);
+window.bar.onItems(m => { window.renderBattery(root, m.items, m.view, report); report(); });
+new ResizeObserver(report).observe(root);
+addEventListener('contextmenu', e => { e.preventDefault(); window.bar.menu(); });
+let down = false;
+addEventListener('pointerdown', e => { if (e.button !== 0) return; down = true; root.setPointerCapture(e.pointerId); window.bar.drag('start'); });
+addEventListener('pointermove', () => { if (down) window.bar.drag('move'); });
+addEventListener('pointerup', () => { if (down) { down = false; window.bar.drag('end'); } });
+window.bar.ready();

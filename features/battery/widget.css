@@ -1,0 +1,3 @@
+.bw{--i:22px;display:flex;align-items:center;gap:14px;width:max-content;padding:0 6px;white-space:nowrap;font:600 14px "Segoe UI Variable Text","Segoe UI",sans-serif;color:#fff;text-shadow:0 0 3px #000}
+.bw[data-size=small]{--i:18px;font-size:12px;gap:11px}.bw[data-size=large]{--i:26px;font-size:16px;gap:16px}
+.bw-item{display:flex;align-items:center;gap:5px}.bw img{height:var(--i);width:auto;-webkit-user-drag:none}.bw small{font-size:.72em;opacity:.75}.bw .bolt{color:#2fc4ff;font-size:.8em;margin-left:-2px}

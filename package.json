@@ -1,0 +1,71 @@
+{
+  "name": "nuitvibe",
+  "productName": "NuitVibe",
+  "version": "0.4.0",
+  "description": "Live wallpaper, custom cursor, taskbar effects and device battery for Windows",
+  "main": "main.js",
+  "private": true,
+  "dependencies": {
+    "electron-store": "^8.2.0",
+    "node-hid": "^3.5.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "build:dir": "electron-builder --win --x64 --dir",
+    "build": "electron-builder --win --x64 zip",
+    "test:audit": "node --test test/nuitvibe-audit.test.js"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "vn.nuitvibe.app",
+    "productName": "NuitVibe",
+    "artifactName": "NuitVibe-x64-v${version}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "asar": true,
+    "npmRebuild": false,
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**",
+      "renderer/**",
+      "assets/**",
+      "features/**",
+      "THIRD-PARTY-NOTICES.txt",
+      "package.json",
+      "package-lock.json",
+      "!node_modules/node-hid/{src,hidapi}/**",
+      "!node_modules/node-hid/prebuilds/!(HID-win32-x64)",
+      "!node_modules/node-hid/prebuilds/!(HID-win32-x64)/**"
+    ],
+    "asarUnpack": [
+      "features/battery/core/**/*.{exe,ps1,py}",
+      "node_modules/node-hid/**"
+    ],
+    "extraResources": [
+      {
+        "from": "native/bin/win32-x64",
+        "to": "native/win32-x64"
+      },
+      {
+        "from": "native/taskbar-engine",
+        "to": "taskbar-engine"
+      }
+    ],
+    "extraFiles": [
+      "Source/**",
+      "LICENSE-GPL-3.0.txt",
+      "README.txt",
+      "THIRD-PARTY-NOTICES.txt"
+    ],
+    "win": {
+      "signExecutable": false,
+      "icon": "assets/app.png"
+    }
+  },
+  "author": "emerald-dat"
+}
